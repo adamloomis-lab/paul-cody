@@ -15,4 +15,13 @@ export const youtubeIds: string[] = [
   "-xevBd8BtiA",
 ];
 
+// Notes shown under a specific video on the /video page, keyed by YouTube id.
+export const videoNotes: Record<string, { label: string; text: string }> = {
+  // Welcome Home
+  C4QcMQLaFpU: {
+    label: "Giving back:",
+    text: "Half of all profits from sales of the song Welcome Home go to veterans charities.",
+  },
+};
+
 export const youtubeChannel = "https://www.youtube.com/@paulcodymusic";

@@ -3,7 +3,7 @@ import Seo from "@/components/Seo";
 import PageHeader from "@/components/PageHeader";
 import FadeInSection from "@/components/FadeInSection";
 import { images, videos } from "@/data/images";
-import { youtubeIds, youtubeChannel } from "@/data/videos";
+import { youtubeIds, youtubeChannel, videoNotes } from "@/data/videos";
 
 export default function Video() {
   return (
@@ -42,7 +42,7 @@ export default function Video() {
         <div className="container">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
             {youtubeIds.map((id) => (
-              <div key={id} className="rounded-lg overflow-hidden shadow-xl border border-white/10">
+              <div key={id} className="self-start rounded-lg overflow-hidden shadow-xl border border-white/10">
                 <iframe
                   className="w-full aspect-video"
                   src={`https://www.youtube-nocookie.com/embed/${id}`}
@@ -51,6 +51,14 @@ export default function Video() {
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
                 />
+                {videoNotes[id] && (
+                  <p className="block px-4 py-3 bg-[#b5482a]/10 border-t border-[#b5482a]/30 text-white/90 text-sm leading-relaxed">
+                    <span className="font-bold text-[#e8a06a] uppercase tracking-wide font-[family-name:var(--font-display)]">
+                      {videoNotes[id].label}
+                    </span>{" "}
+                    {videoNotes[id].text}
+                  </p>
+                )}
               </div>
             ))}
           </div>

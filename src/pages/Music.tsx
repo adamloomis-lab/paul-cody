@@ -17,7 +17,7 @@ export default function Music() {
     <Layout>
       <Seo
         title="New Beginning Album | Paul Cody and The Erie Riders"
-        description="New Beginning, the 17-song double album from Paul Cody and The Erie Riders. Stream or buy on Bandcamp, Amazon, and iTunes, or order a signed CD. Half of all profits go to veterans charities."
+        description="New Beginning, the 17-song double album from Paul Cody and The Erie Riders. Stream or buy on Bandcamp, Amazon, and iTunes, or order a signed CD."
         path="/music"
       />
       <PageHeader eyebrow="Out Now" title="New Beginning" subtitle={`A ${album.descriptor} from Paul Cody and The Erie Riders.`} />
@@ -46,15 +46,6 @@ export default function Music() {
                   With so many styles and characters in these story songs, you'll be transported on a western
                   country-rock journey from the title track, <em>New Beginning</em>, all the way to the ethereal ending
                   song, <em>Thank You Mom</em>.
-                </p>
-              </div>
-
-              <div className="p-5 rounded-lg bg-[#b5482a]/10 border border-[#b5482a]/30">
-                <p className="text-white/90">
-                  <span className="font-bold text-[#e8a06a] uppercase tracking-wide font-[family-name:var(--font-display)]">
-                    Giving back:
-                  </span>{" "}
-                  Half of all profits go to veterans charities.
                 </p>
               </div>
 
