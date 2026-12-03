@@ -8,6 +8,54 @@ import { images, videos } from "@/data/images";
 import { site } from "@/data/site";
 import { press } from "@/data/press";
 
+// Cleveland Music Awards 2026: Paul's nominee banner sits at the very top of
+// the home page, above the hero photo (his request, Dec 3 2026). The banner's
+// QR code can't be scanned from the phone it is shown on, so the whole banner
+// and the button link to the same voting page the QR points at. Take this
+// section out after the awards on January 31, 2027.
+const CMA_VOTE_URL = "https://nocover.com/cma/nominee/paul-cody-and-the-erie-riders";
+
+function NomineeBanner() {
+  return (
+    <section aria-labelledby="cma-heading" className="bg-black pt-28 md:pt-36 pb-6 md:pb-8">
+      <div className="container max-w-6xl text-center">
+        <a
+          href={CMA_VOTE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block rounded-lg overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e8a06a]"
+        >
+          <img
+            src={images.cmaNominee}
+            width={1640}
+            height={624}
+            alt="Paul Cody and The Erie Riders, official nominee for Best Country at the Cleveland Music Awards 2026. Sunday, January 31, 2027, Encore Event Center, Strongsville. Opens the voting page in a new tab."
+            className="w-full h-auto"
+          />
+        </a>
+        <h2
+          id="cma-heading"
+          className="mt-5 text-xl md:text-2xl font-bold uppercase tracking-wider text-white font-[family-name:var(--font-display)]"
+        >
+          Official Nominee, Best Country
+        </h2>
+        <p className="mt-1 text-white/80 text-base md:text-lg">
+          Cleveland Music Awards 2026. Sunday, January 31, 2027, Encore Event Center, Strongsville.
+        </p>
+        <a
+          href={CMA_VOTE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-block mt-4 px-8 py-3 bg-[#b5482a] text-white font-[family-name:var(--font-display)] text-lg uppercase tracking-wider rounded hover:bg-[#8f3620] transition-colors duration-200 font-bold"
+        >
+          Vote for Paul
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      </div>
+    </section>
+  );
+}
+
 function Hero() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -207,6 +255,7 @@ export default function Home() {
         description="Paul Cody and The Erie Riders blend old-school storytelling, '70s southern rock, and modern country. Hear the new double album New Beginning, watch videos, and book Paul for your next event."
         path="/"
       />
+      <NomineeBanner />
       <Hero />
       <AlbumFeature />
       <AboutTeaser />

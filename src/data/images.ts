@@ -10,6 +10,8 @@ export const images = {
   heroWanted: "/images/hero-wanted.webp",
   heroPoster: "/images/hero-poster.webp",
   portrait: "/images/portrait.webp",
+  // Cleveland Music Awards 2026 nominee banner, supplied by Paul on Dec 3 2026.
+  cmaNominee: "/images/cma-nominee.webp",
 } as const;
 
 export const videos = {
