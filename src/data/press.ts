@@ -5,6 +5,11 @@ export type PressItem = { outlet: string; title: string; url: string };
 
 export const press: PressItem[] = [
   {
+    outlet: "Cleveland Scene",
+    title: "Cleveland's Paul Cody Mines His Musical Vaults for New Country Album",
+    url: "https://www.clevescene.com/music/clevelands-paul-cody-mines-his-musical-vaults-for-new-country-album/",
+  },
+  {
     outlet: "iHeartRadio",
     title: "Interview with Paul Cody, The Culture News",
     url: "https://www.iheart.com/podcast/966-the-culture-news-28269772/episode/interview-with-paul-cody-the-315222076/",
