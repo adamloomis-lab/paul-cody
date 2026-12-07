@@ -83,6 +83,47 @@ export const shows: Show[] = [
     city: "Akron, OH",
     address: "Urban Honkeytonk Saloon, Akron, OH",
   },
+  {
+    on: "2027-05-22",
+    date: "Sat, May 22",
+    time: "8:00 to 11:00 PM",
+    venue: "Grindstone Tap House",
+    city: "Berea, OH",
+    address: "Grindstone Tap House, Berea, OH",
+  },
+  {
+    on: "2027-07-02",
+    date: "Fri, July 2",
+    time: "6:00 to 9:00 PM",
+    venue: "Red Wagon Farm and Brewing Company",
+    city: "Columbia Station, OH",
+    address: "Red Wagon Farm, Columbia Station, OH",
+  },
+  {
+    on: "2027-07-17",
+    date: "Sat, July 17",
+    time: "2:00 to 6:00 PM",
+    venue: "The Cove",
+    city: "Geneva on the Lake, OH",
+    address: "The Cove, Geneva on the Lake, OH",
+  },
+  {
+    on: "2027-08-22",
+    date: "Sun, August 22",
+    time: "2:00 to 5:00 PM",
+    venue: "Red Wagon Farm and Brewing Company",
+    note: "Duo show with Paul and KB",
+    city: "Columbia Station, OH",
+    address: "Red Wagon Farm, Columbia Station, OH",
+  },
+  {
+    on: "2027-09-25",
+    date: "Sat, September 25",
+    time: "6:00 to 9:00 PM",
+    venue: "Red Wagon Farm and Brewing Company",
+    city: "Columbia Station, OH",
+    address: "Red Wagon Farm, Columbia Station, OH",
+  },
 ];
 
 /** Local YYYY-MM-DD for "today" (avoids UTC shifting the date in US zones). */
