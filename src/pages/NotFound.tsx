@@ -13,10 +13,10 @@ export default function NotFound() {
           ))}
           <div
             aria-hidden="true"
-            className="bill bill--bare absolute top-0 left-0 w-40 h-32"
+            className="bill bill--bare absolute top-0 left-0 w-24 h-20 sm:w-32 sm:h-24"
             style={{ clipPath: "polygon(0 0, 100% 0, 78% 22%, 60% 30%, 44% 58%, 20% 66%, 0 100%)" }}
           />
-          <h1 className="relative">
+          <h1 className="relative pt-12 sm:pt-10">
             <span className="wanted painted block text-[clamp(5rem,22vw,9rem)] text-[var(--color-amber)]">404</span>
             <span className="slab painted block text-3xl md:text-4xl mt-2">This bill came down.</span>
           </h1>

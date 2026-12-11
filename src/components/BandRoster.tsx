@@ -34,7 +34,7 @@ function RosterGroup({ title, intro, members, className = "" }: { title: string;
     <div className={className}>
       <h3 className="gothic painted text-6xl md:text-7xl">{title}</h3>
       {intro && <p className="painted text-lg mt-3 max-w-2xl">{intro}</p>}
-      <ul className="mt-9 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10 items-stretch">
+      <ul className={`mt-9 grid grid-cols-1 md:grid-cols-2 gap-x-7 gap-y-10 items-stretch ${members.length % 3 === 1 ? "lg:grid-cols-2" : "lg:grid-cols-3"}`}>
         {members.map((m, i) => (
           <MemberBill key={m.name} m={m} index={i} />
         ))}

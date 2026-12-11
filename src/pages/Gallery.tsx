@@ -28,7 +28,7 @@ export default function Gallery() {
         description="Live performance photos of Paul Cody and The Erie Riders on stage across Northeast Ohio."
         path="/gallery"
       />
-      <PageHeader eyebrow="Gallery" title="On the road" subtitle="Live shots of Paul Cody and The Erie Riders, tacked up as they came in." />
+      <PageHeader eyebrow="Gallery" title="On the road" subtitle="Paul Cody and The Erie Riders, tacked up as the photos came in." />
 
       <section className="container pb-20 md:pb-28">
         <div className="columns-2 md:columns-3 lg:columns-4 gap-5">

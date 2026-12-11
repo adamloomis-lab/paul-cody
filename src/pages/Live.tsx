@@ -45,12 +45,18 @@ function UpcomingBill({ show, index }: { show: Show; index: number }) {
             Next up
           </span>
         )}
+        {first && (
+          <p className="slab text-xl sm:text-2xl mb-5 hidden lg:block">
+            Paul Cody <span className="text-[var(--color-rust-deep)]">&amp;</span> The Erie Riders
+            <span className="rule label block text-base mt-2 text-[var(--color-ink-soft)]">Live · in person</span>
+          </p>
+        )}
         <p className="label text-[var(--color-rust-deep)]">
           {day} · {show.on.slice(0, 4)}
         </p>
         <h3 className="gothic mt-1">
           <span className={`block ${first ? "text-[clamp(3.6rem,15vw,7rem)]" : "text-[3.1rem]"}`}>{month}</span>
-          <span className={`block ${first ? "text-[clamp(8rem,34vw,15rem)] -mt-[0.04em]" : "text-[6.5rem]"}`}>{num}</span>
+          <span className={`block ${first ? "text-[clamp(8rem,34vw,15rem)] lg:text-[17rem] -mt-[0.04em]" : "text-[6.5rem]"}`}>{num}</span>
         </h3>
         <div aria-hidden="true" className={`rule w-full text-xs mt-2 ${first ? "max-w-md" : ""}`}>◆</div>
         <p className={`slab normal-case tracking-normal leading-[1.05] mt-3 text-balance ${first ? "text-3xl sm:text-[2.6rem]" : "text-xl"}`}>
@@ -77,8 +83,8 @@ function PlayedBill({ show, index }: { show: Show; index: number }) {
   const { month, num } = splitDate(show.date);
   return (
     <li>
-      <Bill as="article" stock="deep" mount i={Math.min(index, 8) + 3} tilt={TILTS[(index + 3) % TILTS.length] * 0.8} className="h-full px-5 pt-9 pb-5">
-        <span aria-hidden="true" className="stamp stamp--posted absolute right-3 top-8 text-xl" style={{ "--i": Math.min(index, 8) + 3 } as React.CSSProperties}>
+      <Bill as="article" stock="deep" mount i={Math.min(index, 8) + 3} tilt={TILTS[(index + 3) % TILTS.length] * 0.8} className="h-full px-5 pt-9 pb-12">
+        <span aria-hidden="true" className="stamp stamp--posted absolute right-3 bottom-3 text-lg" style={{ "--i": Math.min(index, 8) + 3 } as React.CSSProperties}>
           Played
         </span>
         <p className="label text-base text-[var(--color-ink-soft)]">{show.on.slice(0, 4)}</p>

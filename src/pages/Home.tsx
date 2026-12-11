@@ -164,7 +164,7 @@ function TheSound() {
             <p className="label text-base text-[var(--color-ink-soft)] mt-3">A voice compared to</p>
             <p className="mt-1" aria-label="John Denver, Garth Brooks and Clint Black">
               <span className="gothic block whitespace-nowrap text-[clamp(3.6rem,19vw,9rem)] md:text-[clamp(4rem,11.5vw,9rem)]">John Denver</span>
-              <span className="slab block whitespace-nowrap text-[clamp(1.9rem,9.6vw,4.1rem)] md:text-[clamp(2rem,5.4vw,4.1rem)]">Garth Brooks</span>
+              <span className="slab block whitespace-nowrap text-[clamp(1.6rem,8.2vw,4.1rem)] md:text-[clamp(2rem,5.4vw,4.1rem)]">Garth Brooks</span>
               <span className="wanted block whitespace-nowrap text-[clamp(1.9rem,9.4vw,4.4rem)] md:text-[clamp(2rem,5.6vw,4.4rem)] mt-2 text-[var(--color-rust-deep)]">Clint Black</span>
             </p>
           </div>
