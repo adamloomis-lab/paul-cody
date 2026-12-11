@@ -27,15 +27,15 @@ export default function Video() {
             <p className="label text-center text-base mt-3">Feature · One Man, One Guitar</p>
           </Bill>
 
-          <div className="md:col-span-7 lg:col-span-8 grid gap-8 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
-            {[videos.clip17, videos.clip15].map((src, i) => (
-              <Bill key={src} tilt={i ? -0.6 : 0.9} mount i={i + 1} className="p-3 pt-7">
-                <video controls preload="none" poster={images.heroPoster} className="block w-full aspect-video bg-black border-2 border-[var(--color-ink)]">
-                  <source src={src} type="video/mp4" />
-                </video>
-                <p className="label text-center text-base mt-3">Short reel {i + 1}</p>
-              </Bill>
-            ))}
+          <div className="md:col-span-7 lg:col-span-7 lg:col-start-6 md:pt-10">
+            <p className="label text-[var(--color-amber)]">The feature</p>
+            <h2 className="slab painted text-[clamp(2.4rem,7vw,4.6rem)] mt-2">
+              One Man, <span className="text-[var(--color-amber)]">One Guitar</span>
+            </h2>
+            <p className="painted text-lg mt-4 max-w-md">The single, played start to finish. 3 min 42.</p>
+            <a href={youtubeChannel} target="_blank" rel="noopener noreferrer" className="btn btn--paint mt-7">
+              Subscribe on YouTube<span className="sr-only"> (opens in a new tab)</span>
+            </a>
           </div>
         </div>
       </section>
@@ -65,11 +65,6 @@ export default function Video() {
           ))}
         </ul>
 
-        <div className="mt-14">
-          <a href={youtubeChannel} target="_blank" rel="noopener noreferrer" className="btn btn--paint">
-            Subscribe on YouTube<span className="sr-only"> (opens in a new tab)</span>
-          </a>
-        </div>
       </section>
     </Layout>
   );

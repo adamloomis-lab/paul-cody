@@ -18,8 +18,6 @@ export const videos = {
   // Cornfield-at-sunset title video (animates in "Paul Cody & The Erie Riders") — homepage hero bg.
   hero: "/videos/hero.mp4",
   oneManOneGuitar: "/videos/one-man-one-guitar.mp4",
-  clip15: "/videos/clip-15.mp4",
-  clip17: "/videos/clip-17.mp4",
 } as const;
 
 // Masonry gallery, in display order. Generic alt text — these are live/promo
