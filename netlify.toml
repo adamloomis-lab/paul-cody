@@ -2,8 +2,6 @@
   command = "npm run build"
   publish = "dist"
 
-# SPA: send all unknown paths to index.html so wouter can handle routing
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# Every route is pre-rendered to its own HTML file at build time
+# (scripts/prerender.mjs), so there is no catch-all rewrite to index.html.
+# A URL that matches no file gets dist/404.html with a real 404 status.

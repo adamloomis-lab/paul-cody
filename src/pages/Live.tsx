@@ -36,7 +36,7 @@ function ShowRow({ show, index, past = false }: { show: Show; index: number; pas
       <div className="md:w-44 shrink-0">
         <span
           className={`block font-bold uppercase tracking-wide font-[family-name:var(--font-display)] ${
-            past ? "text-lg text-white/45" : "text-xl text-[#b5482a]"
+            past ? "text-lg text-white/45" : "text-xl text-[#d9653f]"
           }`}
         >
           {show.date}
@@ -56,7 +56,7 @@ function ShowRow({ show, index, past = false }: { show: Show; index: number; pas
           {show.venue}
         </span>
         {show.note && (
-          <span className={`block text-sm font-semibold uppercase tracking-wide ${past ? "text-white/40" : "text-[#b5482a]"}`}>
+          <span className={`block text-sm font-semibold uppercase tracking-wide ${past ? "text-white/40" : "text-[#d9653f]"}`}>
             {show.note}
           </span>
         )}

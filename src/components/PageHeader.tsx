@@ -8,7 +8,7 @@ export default function PageHeader({ eyebrow, title, subtitle }: { eyebrow?: str
         <motion.p
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-sm md:text-base uppercase tracking-[0.3em] text-[#b5482a] mb-3 font-[family-name:var(--font-display)]"
+          className="text-sm md:text-base uppercase tracking-[0.3em] text-[#d9653f] mb-3 font-[family-name:var(--font-display)]"
         >
           {eyebrow}
         </motion.p>

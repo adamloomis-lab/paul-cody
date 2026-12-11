@@ -104,15 +104,15 @@ export default function MobileMenu({ open, onClose, location }: MobileMenuProps)
                   key={link.href}
                   href={link.href}
                   onClick={onClose}
-                  className={`group flex items-center justify-between border-b border-white/10 py-4 font-[family-name:var(--font-display)] text-3xl font-semibold uppercase tracking-wide transition-all duration-500 hover:text-[#b5482a] ${
-                    active ? "text-[#b5482a]" : "text-white/90"
+                  className={`group flex items-center justify-between border-b border-white/10 py-4 font-[family-name:var(--font-display)] text-3xl font-semibold uppercase tracking-wide transition-all duration-500 hover:text-[#d9653f] ${
+                    active ? "text-[#d9653f]" : "text-white/90"
                   } ${shown ? "translate-x-0 opacity-100" : "translate-x-6 opacity-0"}`}
                   style={{ transitionDelay: `${120 + i * 60}ms` }}
                 >
                   {link.label}
                   <ArrowRight
                     size={20}
-                    className="text-white/30 transition-all group-hover:translate-x-1 group-hover:text-[#b5482a]"
+                    className="text-white/30 transition-all group-hover:translate-x-1 group-hover:text-[#d9653f]"
                   />
                 </Link>
               );
@@ -145,7 +145,7 @@ export default function MobileMenu({ open, onClose, location }: MobileMenuProps)
           {/* Footer */}
           <div className="mt-auto space-y-3 pt-10 font-[family-name:var(--font-body)] text-lg text-white/70">
             <a href={`mailto:${site.email}`} className="flex items-center gap-3 hover:text-white">
-              <Mail size={18} className="shrink-0 text-[#b5482a]" /> Email the band
+              <Mail size={18} className="shrink-0 text-[#d9653f]" /> Email the band
             </a>
             <div className="flex items-center gap-5 pt-1">
               {socials.map(({ url, label, Icon }) => (
@@ -155,7 +155,7 @@ export default function MobileMenu({ open, onClose, location }: MobileMenuProps)
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="text-white/70 transition-colors hover:text-[#b5482a]"
+                  className="text-white/70 transition-colors hover:text-[#d9653f]"
                 >
                   <Icon className="h-6 w-6" />
                 </a>

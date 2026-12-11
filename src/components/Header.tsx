@@ -48,7 +48,7 @@ export default function Header() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`${navLinkBase} ${active ? "text-[#b5482a]" : "text-white/90 hover:text-[#b5482a]"}`}
+                className={`${navLinkBase} ${active ? "text-[#d9653f]" : "text-white/90 hover:text-[#d9653f]"}`}
               >
                 {link.label}
               </Link>
@@ -64,7 +64,7 @@ export default function Header() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={label}
-              className="text-white/80 hover:text-[#b5482a] transition-colors duration-200"
+              className="text-white/80 hover:text-[#d9653f] transition-colors duration-200"
             >
               <Icon className="w-6 h-6" />
             </a>

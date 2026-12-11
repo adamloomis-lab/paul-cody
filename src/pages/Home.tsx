@@ -127,7 +127,7 @@ function AlbumFeature() {
             />
           </div>
           <div>
-            <p className="text-sm uppercase tracking-[0.3em] text-[#b5482a] mb-3 font-[family-name:var(--font-display)]">
+            <p className="text-sm uppercase tracking-[0.3em] text-[#d9653f] mb-3 font-[family-name:var(--font-display)]">
               Out Now
             </p>
             <h2 className="text-4xl md:text-5xl font-bold uppercase text-white tracking-tight mb-4 font-[family-name:var(--font-display)]">
@@ -165,7 +165,7 @@ function AboutTeaser() {
         </p>
         <Link
           href="/band"
-          className="inline-flex items-center gap-2 mt-8 text-[#b5482a] hover:text-[#e8a06a] text-lg uppercase tracking-wider font-bold font-[family-name:var(--font-display)] transition-colors"
+          className="inline-flex items-center gap-2 mt-8 text-[#d9653f] hover:text-[#e8a06a] text-lg uppercase tracking-wider font-bold font-[family-name:var(--font-display)] transition-colors"
         >
           Read the Full Story
           <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
@@ -190,7 +190,7 @@ function FeaturedVideo() {
         <div className="text-center mt-8">
           <Link
             href="/video"
-            className="inline-flex items-center gap-2 text-[#b5482a] hover:text-[#e8a06a] text-lg uppercase tracking-wider font-bold font-[family-name:var(--font-display)] transition-colors"
+            className="inline-flex items-center gap-2 text-[#d9653f] hover:text-[#e8a06a] text-lg uppercase tracking-wider font-bold font-[family-name:var(--font-display)] transition-colors"
           >
             More Videos
             <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
@@ -252,7 +252,7 @@ export default function Home() {
     <Layout bare>
       <Seo
         title="Paul Cody and The Erie Riders | Country, Folk & Southern Rock"
-        description="Paul Cody and The Erie Riders blend old-school storytelling, '70s southern rock, and modern country. Hear the new double album New Beginning, watch videos, and book Paul for your next event."
+        description="Paul Cody and The Erie Riders blend old-school storytelling, '70s southern rock and modern country. Hear the double album New Beginning and book the band."
         path="/"
       />
       <NomineeBanner />

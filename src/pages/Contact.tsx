@@ -179,11 +179,11 @@ export default function Contact() {
               <div className="text-center mt-8 space-y-4">
                 <p className="text-white/50 text-sm">
                   Or email directly at{" "}
-                  <a href={`mailto:${site.email}`} className="text-[#b5482a] hover:underline">{site.email}</a>
+                  <a href={`mailto:${site.email}`} className="text-[#d9653f] hover:underline">{site.email}</a>
                 </p>
                 <div className="flex justify-center gap-5">
                   {socials.map(({ url, label, Icon }) => (
-                    <a key={label} href={url} target="_blank" rel="noopener noreferrer" aria-label={label} className="text-white/70 hover:text-[#b5482a] transition-colors">
+                    <a key={label} href={url} target="_blank" rel="noopener noreferrer" aria-label={label} className="text-white/70 hover:text-[#d9653f] transition-colors">
                       <Icon className="w-6 h-6" />
                     </a>
                   ))}

@@ -64,7 +64,7 @@ export default function Music() {
                     <span className="text-white font-semibold">
                       Bandcamp <span className="text-white/50 text-sm">(album, lyrics & artwork, or single songs)</span>
                     </span>
-                    <span className="text-[#b5482a] group-hover:translate-x-1 transition-transform">→</span>
+                    <span className="text-[#d9653f] group-hover:translate-x-1 transition-transform">→</span>
                   </a>
                   <a
                     href={album.amazon}
@@ -75,7 +75,7 @@ export default function Music() {
                     <span className="text-white font-semibold">
                       Amazon Music <span className="text-white/50 text-sm">(stream & buy)</span>
                     </span>
-                    <span className="text-[#b5482a] group-hover:translate-x-1 transition-transform">→</span>
+                    <span className="text-[#d9653f] group-hover:translate-x-1 transition-transform">→</span>
                   </a>
                   <div className="px-5 py-4 bg-[#1c1813] border border-white/10 rounded-lg">
                     <span className="text-white font-semibold">
@@ -90,7 +90,7 @@ export default function Music() {
                       Signed physical CD, {album.signedCdPrice}{" "}
                       <span className="text-white/50 text-sm">(email to order)</span>
                     </span>
-                    <span className="text-[#b5482a] group-hover:translate-x-1 transition-transform">→</span>
+                    <span className="text-[#d9653f] group-hover:translate-x-1 transition-transform">→</span>
                   </a>
                 </div>
               </div>
@@ -103,7 +103,7 @@ export default function Music() {
                 <ul className="space-y-2">
                   {tracks.map((t) => (
                     <li key={t.name} className="flex items-baseline gap-3 text-white/85">
-                      <span className="text-[#b5482a]">♪</span>
+                      <span className="text-[#d9653f]">♪</span>
                       <span>
                         <span className="font-semibold text-white">{t.name}</span>
                         <span className="text-white/50 text-sm"> ({t.note})</span>

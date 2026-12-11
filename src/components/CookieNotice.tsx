@@ -38,7 +38,7 @@ export default function CookieNotice() {
       <div className="container py-4 flex flex-col sm:flex-row items-center gap-4 justify-between">
         <p className="text-white/70 text-sm text-center sm:text-left">
           This site uses cookies to keep things running smoothly. We never sell your data.{" "}
-          <Link href="/privacy" className="text-[#b5482a] hover:underline">Privacy Policy</Link>.
+          <Link href="/privacy" className="text-[#d9653f] underline underline-offset-2 hover:text-[#e8a06a]">Privacy Policy</Link>.
         </p>
         <div className="flex shrink-0 gap-3">
           <button

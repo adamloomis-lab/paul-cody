@@ -18,14 +18,14 @@ export default function Footer() {
           <img src={images.logo} alt="Paul Cody and The Erie Riders" className="h-20 md:h-24 w-auto" />
 
           <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2">
-            <Link href="/" className="text-white/70 hover:text-[#b5482a] text-base uppercase tracking-wider font-[family-name:var(--font-display)] transition-colors">
+            <Link href="/" className="text-white/70 hover:text-[#d9653f] text-base uppercase tracking-wider font-[family-name:var(--font-display)] transition-colors">
               Home
             </Link>
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-white/70 hover:text-[#b5482a] text-base uppercase tracking-wider font-[family-name:var(--font-display)] transition-colors"
+                className="text-white/70 hover:text-[#d9653f] text-base uppercase tracking-wider font-[family-name:var(--font-display)] transition-colors"
               >
                 {link.label}
               </Link>
@@ -40,14 +40,14 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="text-white/70 hover:text-[#b5482a] transition-colors"
+                className="text-white/70 hover:text-[#d9653f] transition-colors"
               >
                 <Icon className="w-6 h-6" />
               </a>
             ))}
           </div>
 
-          <a href={`mailto:${site.email}`} className="text-white/60 hover:text-[#b5482a] transition-colors">
+          <a href={`mailto:${site.email}`} className="text-white/60 hover:text-[#d9653f] transition-colors">
             {site.email}
           </a>
         </div>
@@ -56,10 +56,10 @@ export default function Footer() {
           <p className="text-white/60 text-sm font-[family-name:var(--font-display)] uppercase tracking-wider">
             © 2026 Paul Cody. All rights reserved.
           </p>
-          <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 text-xs text-white/60">
-            <Link href="/privacy" className="hover:text-white/80 transition-colors">Privacy</Link>
-            <Link href="/terms" className="hover:text-white/80 transition-colors">Terms</Link>
-            <Link href="/accessibility" className="hover:text-white/80 transition-colors">Accessibility</Link>
+          <div className="flex flex-wrap justify-center gap-x-3 text-xs text-white/60">
+            <Link href="/privacy" className="inline-block px-1 py-2 hover:text-white/80 transition-colors">Privacy</Link>
+            <Link href="/terms" className="inline-block px-1 py-2 hover:text-white/80 transition-colors">Terms</Link>
+            <Link href="/accessibility" className="inline-block px-1 py-2 hover:text-white/80 transition-colors">Accessibility</Link>
           </div>
           <p className="text-white/60 text-xs mt-1">
             Website by{" "}
@@ -67,7 +67,7 @@ export default function Footer() {
               href="https://adamloomismarketing.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white/50 hover:text-[#b5482a] transition-colors"
+              className="inline-block py-2 text-white/70 underline underline-offset-2 hover:text-[#d9653f] transition-colors"
             >
               Adam Loomis Marketing
             </a>

@@ -66,7 +66,7 @@ export default function BandRoster() {
     <section className="py-16 md:py-24 bg-[#100d0a] border-t border-white/5">
       <div className="container">
         <div className="text-center mb-12">
-          <p className="text-sm uppercase tracking-[0.3em] text-[#b5482a] mb-3 font-[family-name:var(--font-display)]">
+          <p className="text-sm uppercase tracking-[0.3em] text-[#d9653f] mb-3 font-[family-name:var(--font-display)]">
             The Lineup
           </p>
           <h2 className="text-4xl md:text-5xl font-bold uppercase text-white tracking-tight font-[family-name:var(--font-display)]">

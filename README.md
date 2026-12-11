@@ -8,6 +8,10 @@ Rebuilt from the original Duda site — same content and structure, on our tech 
 
 Home, /band, /live, /music, /gallery, /video, /merch, /contact, plus /privacy, /terms, /accessibility.
 
+## Pre-rendering
+
+`npm run build` renders every route to its own HTML file (`scripts/prerender.mjs`), so crawlers and link previews get real headings, text and per-page titles. A new route in `src/App.tsx` must also be added to `ROUTES` in that script. There is no catch-all rewrite: an unknown URL gets `dist/404.html` with a 404 status. Fonts are self-hosted woff2 in `public/fonts`.
+
 ## Local development
 
 ```bash

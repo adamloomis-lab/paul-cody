@@ -1,15 +1,17 @@
 import type { ReactNode } from "react";
 import Layout from "@/components/Layout";
 import PageHeader from "@/components/PageHeader";
+import Seo from "@/components/Seo";
 import { site } from "@/data/site";
 
-function LegalShell({ title, children }: { title: string; children: ReactNode }) {
+function LegalShell({ title, path, description, children }: { title: string; path: string; description: string; children: ReactNode }) {
   return (
     <Layout>
+      <Seo title={`${title} | ${site.fullName}`} description={description} path={path} />
       <PageHeader title={title} />
       <section className="pb-20 md:pb-28">
         <div className="container max-w-3xl">
-          <div className="prose-invert space-y-5 text-white/80 leading-relaxed [&_h2]:text-white [&_h2]:font-[family-name:var(--font-display)] [&_h2]:uppercase [&_h2]:tracking-wide [&_h2]:text-xl [&_h2]:font-bold [&_h2]:mt-8 [&_a]:text-[#b5482a] [&_a]:underline">
+          <div className="prose-invert space-y-5 text-white/80 leading-relaxed [&_h2]:text-white [&_h2]:font-[family-name:var(--font-display)] [&_h2]:uppercase [&_h2]:tracking-wide [&_h2]:text-xl [&_h2]:font-bold [&_h2]:mt-8 [&_a]:text-[#d9653f] [&_a]:underline">
             {children}
             <p className="text-white/40 text-sm pt-6">Last updated: June 2026.</p>
           </div>
@@ -21,7 +23,7 @@ function LegalShell({ title, children }: { title: string; children: ReactNode })
 
 export function Privacy() {
   return (
-    <LegalShell title="Privacy Policy">
+    <LegalShell title="Privacy Policy" path="/privacy" description="How the Paul Cody and The Erie Riders website handles the information it collects.">
       <p>
         This Privacy Policy explains how {site.fullName} ("we," "us") handles information collected through this
         website.
@@ -56,7 +58,7 @@ export function Privacy() {
 
 export function Terms() {
   return (
-    <LegalShell title="Terms of Use">
+    <LegalShell title="Terms of Use" path="/terms" description="The terms for using the Paul Cody and The Erie Riders website.">
       <p>By using this website, you agree to the following terms.</p>
       <h2>Content</h2>
       <p>
@@ -83,7 +85,7 @@ export function Terms() {
 
 export function Accessibility() {
   return (
-    <LegalShell title="Accessibility Statement">
+    <LegalShell title="Accessibility Statement" path="/accessibility" description="Our commitment to making the Paul Cody and The Erie Riders website usable for everyone.">
       <h2>Our commitment</h2>
       <p>
         This site is built to WCAG 2.1 AA, the standard referenced by the ADA for web accessibility. We review and
