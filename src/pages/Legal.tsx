@@ -13,7 +13,7 @@ function LegalShell({ title, path, description, children }: { title: string; pat
         <div className="container max-w-3xl">
           <div className="prose-invert space-y-5 text-white/80 leading-relaxed [&_h2]:text-white [&_h2]:font-[family-name:var(--font-display)] [&_h2]:uppercase [&_h2]:tracking-wide [&_h2]:text-xl [&_h2]:font-bold [&_h2]:mt-8 [&_a]:text-[#d9653f] [&_a]:underline">
             {children}
-            <p className="text-white/40 text-sm pt-6">Last updated: June 2026.</p>
+            <p className="text-white/55 text-sm pt-6">Last updated: June 2026.</p>
           </div>
         </div>
       </section>

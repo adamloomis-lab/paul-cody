@@ -15,7 +15,7 @@ export default function Footer() {
     <footer className="bg-[#0b0907] border-t border-white/5">
       <div className="container py-14 md:py-16">
         <div className="flex flex-col items-center text-center gap-8">
-          <img src={images.logo} alt="Paul Cody and The Erie Riders" className="h-20 md:h-24 w-auto" />
+          <img src={images.logo} width={600} height={264} alt="Paul Cody and The Erie Riders" className="h-20 md:h-24 w-auto" />
 
           <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2">
             <Link href="/" className="text-white/70 hover:text-[#d9653f] text-base uppercase tracking-wider font-[family-name:var(--font-display)] transition-colors">

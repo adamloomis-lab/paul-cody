@@ -77,7 +77,7 @@ export default function MobileMenu({ open, onClose, location }: MobileMenuProps)
           {/* Header */}
           <div className="flex items-center justify-between">
             <Link href="/" onClick={onClose} aria-label="Paul Cody and The Erie Riders home">
-              <img src={images.logo} alt="Paul Cody and The Erie Riders" className="h-16 w-auto" />
+              <img src={images.logo} width={600} height={264} alt="Paul Cody and The Erie Riders" className="h-16 w-auto" />
             </Link>
             <button
               type="button"

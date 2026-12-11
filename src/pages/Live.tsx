@@ -36,13 +36,13 @@ function ShowRow({ show, index, past = false }: { show: Show; index: number; pas
       <div className="md:w-44 shrink-0">
         <span
           className={`block font-bold uppercase tracking-wide font-[family-name:var(--font-display)] ${
-            past ? "text-lg text-white/45" : "text-xl text-[#d9653f]"
+            past ? "text-lg text-white/60" : "text-xl text-[#d9653f]"
           }`}
         >
           {show.date}
         </span>
         {show.time && (
-          <span className={`block text-sm uppercase tracking-wide ${past ? "text-white/30" : "text-white/55"}`}>
+          <span className={`block text-sm uppercase tracking-wide ${past ? "text-white/55" : "text-white/60"}`}>
             {show.time}
           </span>
         )}
@@ -56,14 +56,14 @@ function ShowRow({ show, index, past = false }: { show: Show; index: number; pas
           {show.venue}
         </span>
         {show.note && (
-          <span className={`block text-sm font-semibold uppercase tracking-wide ${past ? "text-white/40" : "text-[#d9653f]"}`}>
+          <span className={`block text-sm font-semibold uppercase tracking-wide ${past ? "text-white/55" : "text-[#d9653f]"}`}>
             {show.note}
           </span>
         )}
         {show.city && (
           <span
             className={`block uppercase tracking-wide font-[family-name:var(--font-display)] ${
-              past ? "text-sm text-white/40" : "text-base text-white/60"
+              past ? "text-sm text-white/55" : "text-base text-white/60"
             }`}
           >
             {show.city}

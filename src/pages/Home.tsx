@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { Link } from "wouter";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import Layout from "@/components/Layout";
 import Seo from "@/components/Seo";
 import FadeInSection from "@/components/FadeInSection";
@@ -70,6 +70,11 @@ function Hero() {
             the barn planks (assets-raw/hero-guitar.jpg → images.heroGuitar). */}
         <img
           src={images.heroGuitar}
+          srcSet="/images/hero-guitar-900.webp 900w, /images/hero-guitar-1400.webp 1400w, /images/hero-guitar.webp 1898w"
+          sizes="(max-width: 768px) 120vw, 100vw"
+          width={1898}
+          height={2802}
+          fetchPriority="high"
           alt="Paul Cody"
           className="absolute inset-0 w-full h-[120%] object-cover object-[center_30%]"
         />
@@ -183,7 +188,7 @@ function FeaturedVideo() {
       <div className="container max-w-4xl">
         <h2 className="section-heading">Watch</h2>
         <div className="rounded-xl overflow-hidden shadow-2xl border border-white/10">
-          <video controls preload="metadata" poster={images.heroWanted} className="w-full aspect-video bg-black">
+          <video controls preload="none" poster={images.heroWanted} className="w-full aspect-video bg-black">
             <source src={videos.oneManOneGuitar} type="video/mp4" />
           </video>
         </div>
@@ -230,17 +235,22 @@ function CornfieldOutro() {
   // The cornfield-at-sunset title video ("Paul Cody & The Erie Riders" animates
   // in over the field). Sits just above the footer per the owner's request.
   // Rendered at its native 16:9 so the baked-in title never crops.
+  // The file only starts downloading once the visitor scrolls near it, so it
+  // never competes with the hero photo on a slow connection.
+  const titleVideo = useRef<HTMLVideoElement>(null);
+  const nearTitleVideo = useInView(titleVideo, { once: true, margin: "800px 0px" });
   return (
     <FadeInSection className="pt-4 pb-0 bg-[#14110d]">
       <video
         className="w-full aspect-video object-cover"
-        src={videos.hero}
+        ref={titleVideo}
+        src={nearTitleVideo ? videos.hero : undefined}
         poster={images.heroPoster}
         autoPlay
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         aria-label="Paul Cody and The Erie Riders title video over a cornfield at sunset"
       />
     </FadeInSection>
