@@ -1,25 +1,34 @@
 import { Link } from "wouter";
-import { images } from "@/data/images";
+import Layout from "@/components/Layout";
 
+// A bare patch of wall: four nail holes and the corner of a bill that has been
+// torn down.
 export default function NotFound() {
   return (
-    <main className="min-h-screen w-full flex items-center justify-center bg-[#14110d] px-4">
-      <div className="text-center max-w-lg">
-        <img src={images.logo} width={600} height={264} alt="Paul Cody and The Erie Riders" className="h-20 w-auto mx-auto mb-6" />
-        <h1 className="text-6xl md:text-7xl font-bold text-[#d9653f] uppercase tracking-tight font-[family-name:var(--font-display)]">
-          404
-        </h1>
-        <h2 className="text-2xl font-bold text-white uppercase tracking-wide mt-2 mb-4 font-[family-name:var(--font-display)]">
-          Page Not Found
-        </h2>
-        <p className="text-white/60 mb-8">Looks like this one's off the setlist. Let's get you back home.</p>
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 px-8 py-3 bg-[#b5482a] text-white uppercase tracking-wider rounded hover:bg-[#8f3620] transition-colors duration-200 font-bold font-[family-name:var(--font-display)]"
-        >
-          Go Home
-        </Link>
-      </div>
-    </main>
+    <Layout>
+      <section className="container py-20 md:py-28">
+        <div className="relative max-w-xl min-h-[26rem] p-8 sm:p-12 border-2 border-dashed border-[var(--color-cream)]/25">
+          {["top-3 left-3", "top-3 right-3", "bottom-3 left-3", "bottom-3 right-3"].map((pos) => (
+            <span key={pos} aria-hidden="true" className={`absolute ${pos} w-2.5 h-2.5 rounded-full bg-black shadow-[0_1px_0_rgba(255,255,255,0.15)]`} />
+          ))}
+          <div
+            aria-hidden="true"
+            className="bill bill--bare absolute top-0 left-0 w-40 h-32"
+            style={{ clipPath: "polygon(0 0, 100% 0, 78% 22%, 60% 30%, 44% 58%, 20% 66%, 0 100%)" }}
+          />
+          <h1 className="relative">
+            <span className="wanted painted block text-[clamp(5rem,22vw,9rem)] text-[var(--color-amber)]">404</span>
+            <span className="slab painted block text-3xl md:text-4xl mt-2">This bill came down.</span>
+          </h1>
+          <p className="painted relative mt-4 text-lg max-w-sm">
+            The page you were after isn't on the wall any more, or never was. The shows still are.
+          </p>
+          <div className="relative mt-7 flex flex-wrap gap-4">
+            <Link href="/live" className="btn btn--paint">See live dates</Link>
+            <Link href="/" className="btn btn--outline">Go home</Link>
+          </div>
+        </div>
+      </section>
+    </Layout>
   );
 }

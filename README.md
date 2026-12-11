@@ -12,6 +12,12 @@ Home, /band, /live, /music, /gallery, /video, /merch, /contact, plus /privacy, /
 
 `npm run build` renders every route to its own HTML file (`scripts/prerender.mjs`), so crawlers and link previews get real headings, text and per-page titles. A new route in `src/App.tsx` must also be added to `ROUTES` in that script. There is no catch-all rewrite: an unknown URL gets `dist/404.html` with a 404 status. Fonts are self-hosted woff2 in `public/fonts`.
 
+## Design
+
+The site is themed as "the show bill": letterpress handbills nailed to a barn-board wall. The plan, palette, type and motion rules are in `DESIGN.md`; the shared pieces are `src/components/Bill.tsx` and the `.wall`, `.bill`, `.btn` and `.stamp` classes in `src/index.css`.
+
+After adding gallery photos run `node scripts/gallery-thumbs.mjs`: it writes the small copies the gallery wall uses and records each photo's size.
+
 ## Local development
 
 ```bash

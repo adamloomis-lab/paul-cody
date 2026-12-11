@@ -5,7 +5,12 @@ import Layout from "@/components/Layout";
 import Seo from "@/components/Seo";
 import PageHeader from "@/components/PageHeader";
 import { site } from "@/data/site";
-import { FloatField, IconCardSelect, SuccessCheck, type IconCardOption } from "@/components/FluidField";
+import {
+  FloatField,
+  IconCardSelect,
+  SuccessCheck,
+  type IconCardOption,
+} from "@/components/FluidField";
 import { FacebookIcon, InstagramIcon, YouTubeIcon, TikTokIcon } from "@/components/icons";
 
 // Single-select icon cards replacing the old inquiry-type dropdown. Values are
@@ -26,7 +31,13 @@ const socials = [
 ];
 
 export default function Contact() {
-  const [form, setForm] = useState({ name: "", email: "", phone: "", inquiryType: "", message: "" });
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    inquiryType: "",
+    message: "",
+  });
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState(false);
@@ -35,8 +46,7 @@ export default function Contact() {
   const [firstName, setFirstName] = useState("");
 
   const update =
-    (field: keyof typeof form) =>
-    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    (field: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
       setForm((f) => ({ ...f, [field]: e.target.value }));
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -84,113 +94,158 @@ export default function Contact() {
         subtitle="Booking inquiries, press, or just want to say hello? Reach out below."
       />
 
-      <section className="pb-20 md:pb-28">
-        <div className="container max-w-2xl">
-          {submitted ? (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="text-center py-12 px-6 bg-[#1c1813] rounded-lg border border-[#b5482a]/25"
-            >
-              <div className="mx-auto mb-5 flex justify-center">
-                <SuccessCheck />
-              </div>
-              <h2 className="text-3xl font-bold text-white uppercase tracking-wide mb-3 font-[family-name:var(--font-display)]">
-                Thank You{firstName ? `, ${firstName}` : ""}!
-              </h2>
-              <p className="text-white/70 max-w-md mx-auto">
-                Your message is in. Paul and the Erie Riders will be in touch soon. If your event has
-                a date, the sooner we hear from you the better.
-              </p>
-              <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+      <section className="container pb-20 md:pb-28">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10 items-start">
+          <div className="lg:col-span-7">
+            {submitted ? (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="bill bill--ruled text-center py-14 px-8"
+              >
+                <div className="mx-auto mb-5 flex justify-center">
+                  <SuccessCheck />
+                </div>
+                <h2 className="gothic text-6xl mb-3">
+                  Thank You{firstName ? `, ${firstName}` : ""}!
+                </h2>
+                <p className="max-w-md mx-auto">
+                  Your message is in. Paul and the Erie Riders will be in touch soon. If your event
+                  has a date, the sooner we hear from you the better.
+                </p>
+                <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <a href={`mailto:${site.email}`} className="btn btn--rust">
+                    <Mail size={18} /> Email the band
+                  </a>
+                  <a
+                    href={site.social.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn"
+                  >
+                    <FacebookIcon className="h-[18px] w-[18px]" /> Follow on Facebook
+                  </a>
+                </div>
+              </motion.div>
+            ) : (
+              <>
+                <form
+                  name="contact"
+                  method="POST"
+                  data-netlify="true"
+                  netlify-honeypot="bot-field"
+                  onSubmit={handleSubmit}
+                  className="bill bill--ruled space-y-5 px-7 pt-12 pb-9 sm:px-11"
+                >
+                  <input type="hidden" name="form-name" value="contact" />
+                  <p className="hidden">
+                    <label>
+                      Don't fill this out if you're human: <input name="bot-field" />
+                    </label>
+                  </p>
+                  {/* Hidden input carries the icon-card selection into the Netlify payload. */}
+                  <input type="hidden" name="inquiryType" value={form.inquiryType} />
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <FloatField
+                      name="name"
+                      label="Your name"
+                      required
+                      value={form.name}
+                      onChange={update("name")}
+                    />
+                    <FloatField
+                      name="email"
+                      label="Email"
+                      type="email"
+                      required
+                      value={form.email}
+                      onChange={update("email")}
+                    />
+                  </div>
+                  <FloatField
+                    name="phone"
+                    label="Phone (optional)"
+                    type="tel"
+                    value={form.phone}
+                    onChange={update("phone")}
+                  />
+
+                  <IconCardSelect
+                    legend="What's this about?"
+                    options={INQUIRY_OPTIONS}
+                    value={form.inquiryType}
+                    onChange={(v) => setForm((f) => ({ ...f, inquiryType: v }))}
+                  />
+
+                  <FloatField
+                    name="message"
+                    label="Tell us about your event or just say hi"
+                    required
+                    textarea
+                    rows={5}
+                    value={form.message}
+                    onChange={update("message")}
+                  />
+
+                  {error && (
+                    <p
+                      role="alert"
+                      className="text-[var(--color-rust-deep)] font-semibold text-sm text-center"
+                    >
+                      Something went wrong. Please try again, or email us directly at{" "}
+                      <a href={`mailto:${site.email}`} className="underline">
+                        {site.email}
+                      </a>
+                      .
+                    </p>
+                  )}
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="btn btn--rust w-[calc(100%-4px)]"
+                  >
+                    {submitting ? "Sending..." : "Send message"}
+                  </button>
+                </form>
+              </>
+            )}
+          </div>
+
+          <aside className="lg:col-span-5 lg:pt-6">
+            <p className="slab painted text-[clamp(2rem,6vw,3.4rem)] max-w-[12ch]">
+              Festivals, clubs, fairs and{" "}
+              <span className="text-[var(--color-amber)]">private events.</span>
+            </p>
+            <p className="painted mt-4 text-lg max-w-sm">
+              If your event has a date, the sooner Paul hears from you the better.
+            </p>
+            <div className="mt-6 space-y-3">
+              <p className="painted">
+                Or email directly at{" "}
                 <a
                   href={`mailto:${site.email}`}
-                  className="inline-flex items-center gap-2 rounded px-6 py-3 bg-[#b5482a] text-white uppercase tracking-wider font-bold font-[family-name:var(--font-display)] shadow-lg transition-colors hover:bg-[#8f3620]"
+                  className="ink-link inline-block py-2 text-[var(--color-amber)]"
                 >
-                  <Mail size={18} /> Email the band
+                  {site.email}
                 </a>
-                <a
-                  href={site.social.facebook}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded px-6 py-3 border-2 border-white/40 text-white uppercase tracking-wider font-semibold font-[family-name:var(--font-display)] transition-colors hover:border-white hover:bg-white hover:text-[#100d0a]"
-                >
-                  <FacebookIcon className="h-[18px] w-[18px]" /> Follow on Facebook
-                </a>
+              </p>
+              <div className="flex gap-1 -ml-2">
+                {socials.map(({ url, label, Icon }) => (
+                  <a
+                    key={label}
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                    className="icon-link"
+                  >
+                    <Icon className="w-6 h-6" />
+                  </a>
+                ))}
               </div>
-            </motion.div>
-          ) : (
-            <>
-              <form
-                name="contact"
-                method="POST"
-                data-netlify="true"
-                netlify-honeypot="bot-field"
-                onSubmit={handleSubmit}
-                className="space-y-5 bg-[#1c1813] p-6 md:p-8 rounded-lg border border-white/10"
-              >
-                <input type="hidden" name="form-name" value="contact" />
-                <p className="hidden">
-                  <label>
-                    Don't fill this out if you're human: <input name="bot-field" />
-                  </label>
-                </p>
-                {/* Hidden input carries the icon-card selection into the Netlify payload. */}
-                <input type="hidden" name="inquiryType" value={form.inquiryType} />
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                  <FloatField name="name" label="Your name" required value={form.name} onChange={update("name")} />
-                  <FloatField name="email" label="Email" type="email" required value={form.email} onChange={update("email")} />
-                </div>
-                <FloatField name="phone" label="Phone (optional)" type="tel" value={form.phone} onChange={update("phone")} />
-
-                <IconCardSelect
-                  legend="What's this about?"
-                  options={INQUIRY_OPTIONS}
-                  value={form.inquiryType}
-                  onChange={(v) => setForm((f) => ({ ...f, inquiryType: v }))}
-                />
-
-                <FloatField
-                  name="message"
-                  label="Tell us about your event or just say hi"
-                  required
-                  textarea
-                  rows={5}
-                  value={form.message}
-                  onChange={update("message")}
-                />
-
-                {error && (
-                  <p className="text-[#e8a06a] text-sm text-center">
-                    Something went wrong. Please try again, or email us directly at{" "}
-                    <a href={`mailto:${site.email}`} className="underline">{site.email}</a>.
-                  </p>
-                )}
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="sheen w-full px-8 py-4 bg-[#b5482a] text-white uppercase tracking-wider rounded hover:bg-[#8f3620] transition-colors duration-200 font-bold shadow-lg font-[family-name:var(--font-display)] disabled:opacity-60 disabled:cursor-not-allowed"
-                >
-                  {submitting ? "Sending..." : "Send Message"}
-                </button>
-              </form>
-
-              <div className="text-center mt-8 space-y-4">
-                <p className="text-white/50 text-sm">
-                  Or email directly at{" "}
-                  <a href={`mailto:${site.email}`} className="text-[#d9653f] hover:underline">{site.email}</a>
-                </p>
-                <div className="flex justify-center gap-5">
-                  {socials.map(({ url, label, Icon }) => (
-                    <a key={label} href={url} target="_blank" rel="noopener noreferrer" aria-label={label} className="text-white/70 hover:text-[#d9653f] transition-colors">
-                      <Icon className="w-6 h-6" />
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </>
-          )}
+            </div>
+          </aside>
         </div>
       </section>
     </Layout>

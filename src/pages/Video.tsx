@@ -1,9 +1,11 @@
 import Layout from "@/components/Layout";
 import Seo from "@/components/Seo";
 import PageHeader from "@/components/PageHeader";
-import FadeInSection from "@/components/FadeInSection";
+import Bill from "@/components/Bill";
 import { images, videos } from "@/data/images";
 import { youtubeIds, youtubeChannel, videoNotes } from "@/data/videos";
+
+const TILTS = [-0.7, 0.5, -0.3, 0.8, -0.5, 0.4];
 
 export default function Video() {
   return (
@@ -13,66 +15,60 @@ export default function Video() {
         description="Music videos and live performances from Paul Cody and The Erie Riders, including the One Man One Guitar single and clips from the New Beginning album."
         path="/video"
       />
-      <PageHeader eyebrow="Video" title="Watch" subtitle="Music videos, live performances, and more from Paul Cody." />
+      <PageHeader eyebrow="Video" title="Now showing" subtitle="Music videos, live performances, and more from Paul Cody." />
 
-      <FadeInSection className="pb-12">
-        <div className="container max-w-4xl">
-          <div className="rounded-xl overflow-hidden shadow-2xl border border-white/10 mb-4">
-            <video controls preload="metadata" className="w-full aspect-video bg-black">
+      <section className="container pb-16 md:pb-20">
+        <div className="grid gap-10 md:grid-cols-12 md:gap-8 items-start">
+          <Bill tilt={-1} mount className="md:col-span-5 lg:col-span-4 p-3 pt-7 sm:p-4 sm:pt-8 max-w-sm md:max-w-none mx-auto w-full">
+            {/* The feature is portrait (576 x 720), so its frame is too. */}
+            <video controls preload="none" poster={images.heroWanted} className="block w-full aspect-[4/5] object-cover bg-black border-2 border-[var(--color-ink)]">
               <source src={videos.oneManOneGuitar} type="video/mp4" />
             </video>
-          </div>
-          <p className="text-center text-white/50 text-sm uppercase tracking-wider font-[family-name:var(--font-display)]">
-            Featured: One Man, One Guitar
-          </p>
+            <p className="label text-center text-base mt-3">Feature · One Man, One Guitar</p>
+          </Bill>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
-            {[videos.clip17, videos.clip15].map((src) => (
-              <div key={src} className="rounded-xl overflow-hidden shadow-xl border border-white/10">
-                <video controls preload="metadata" poster={images.heroPoster} className="w-full aspect-video bg-black">
+          <div className="md:col-span-7 lg:col-span-8 grid gap-8 sm:grid-cols-2 md:grid-cols-1 lg:grid-cols-2">
+            {[videos.clip17, videos.clip15].map((src, i) => (
+              <Bill key={src} tilt={i ? -0.6 : 0.9} mount i={i + 1} className="p-3 pt-7">
+                <video controls preload="none" poster={images.heroPoster} className="block w-full aspect-video bg-black border-2 border-[var(--color-ink)]">
                   <source src={src} type="video/mp4" />
                 </video>
-              </div>
+                <p className="label text-center text-base mt-3">Short reel {i + 1}</p>
+              </Bill>
             ))}
           </div>
         </div>
-      </FadeInSection>
+      </section>
 
-      <section className="pb-16">
-        <div className="container">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-7xl mx-auto">
-            {youtubeIds.map((id) => (
-              <div key={id} className="self-start rounded-lg overflow-hidden shadow-xl border border-white/10">
+      <section className="container pb-20 md:pb-28">
+        <h2 className="gothic painted text-6xl md:text-7xl">From the channel</h2>
+        <ul className="mt-9 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10">
+          {youtubeIds.map((id, i) => (
+            <li key={id} className="self-start">
+              <Bill stock="news" tilt={TILTS[i % TILTS.length]} className="p-3 pt-7">
                 <iframe
-                  className="w-full aspect-video"
+                  className="block w-full aspect-video border-2 border-[var(--color-ink)] bg-black"
                   src={`https://www.youtube-nocookie.com/embed/${id}`}
-                  title="Paul Cody video"
+                  title={`Paul Cody video ${i + 1}`}
                   loading="lazy"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
                 />
                 {videoNotes[id] && (
-                  <p className="block px-4 py-3 bg-[#b5482a]/10 border-t border-[#b5482a]/30 text-white/90 text-sm leading-relaxed">
-                    <span className="font-bold text-[#e8a06a] uppercase tracking-wide font-[family-name:var(--font-display)]">
-                      {videoNotes[id].label}
-                    </span>{" "}
+                  <p className="mt-3 text-sm leading-relaxed">
+                    <span className="label text-base text-[var(--color-rust-deep)]">{videoNotes[id].label}</span>{" "}
                     {videoNotes[id].text}
                   </p>
                 )}
-              </div>
-            ))}
-          </div>
+              </Bill>
+            </li>
+          ))}
+        </ul>
 
-          <div className="text-center mt-12">
-            <a
-              href={youtubeChannel}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 px-8 py-4 bg-[#b5482a] text-white text-lg uppercase tracking-wider rounded-lg hover:bg-[#8f3620] transition-all duration-200 font-bold font-[family-name:var(--font-display)]"
-            >
-              Subscribe on YouTube
-            </a>
-          </div>
+        <div className="mt-14">
+          <a href={youtubeChannel} target="_blank" rel="noopener noreferrer" className="btn btn--paint">
+            Subscribe on YouTube<span className="sr-only"> (opens in a new tab)</span>
+          </a>
         </div>
       </section>
     </Layout>

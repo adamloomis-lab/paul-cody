@@ -1,179 +1,517 @@
 @import "tailwindcss";
 
-/* Self-hosted fonts (latin subset, woff2). Oswald is one variable file. */
-@font-face {
-  font-family: "Oswald";
-  src: url("/fonts/oswald-400_700-normal.woff2") format("woff2");
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Barlow Condensed";
-  src: url("/fonts/barlow-condensed-500-normal.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Barlow Condensed";
-  src: url("/fonts/barlow-condensed-600-normal.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Barlow Condensed";
-  src: url("/fonts/barlow-condensed-700-normal.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-
 /* =============================================================================
-   Paul Cody and The Erie Riders — design tokens
-   Warm dark theme. Signature accent: whiskey rust #b5482a.
-   Type: Oswald (display — headings/nav/buttons) + Barlow Condensed (body).
+   Paul Cody and The Erie Riders — "The show bill"
+   Every page is a letterpress handbill nailed to a barn-board wall.
+   Full plan: DESIGN.md.
+   Type: Besley (Clarendon slab: headlines + body), League Gothic (condensed
+   wood gothic: dates, labels, nav), Rye (ornate, the word "Wanted" only).
    ========================================================================== */
+
+@font-face {
+  font-family: "Besley";
+  src: url("/fonts/besley-400_900-normal.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Besley";
+  src: url("/fonts/besley-400_900-italic.woff2") format("woff2");
+  font-weight: 400 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "League Gothic";
+  src: url("/fonts/league-gothic-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Rye";
+  src: url("/fonts/rye-400-normal.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 @theme {
-  --font-display: "Oswald", sans-serif;
-  --font-body: "Barlow Condensed", sans-serif;
+  --font-display: "Besley", Georgia, "Times New Roman", serif;
+  --font-body: "Besley", Georgia, "Times New Roman", serif;
+  --font-label: "League Gothic", "Arial Narrow", Impact, sans-serif;
+  --font-wanted: "Rye", "Besley", Georgia, serif;
 
-  --color-ink: #14110d;
-  --color-ink-deep: #100d0a;
-  --color-footer: #0b0907;
-  --color-card: #1c1813;
-  --color-accent: #b5482a;
-  --color-accent-deep: #8f3620;
+  /* The wall */
+  --color-board: #2b1e15;
+  --color-board-deep: #1a120c;
+  --color-beam: #150e09;
+  /* The bill */
+  --color-paper: #eadcbf;
+  --color-paper-deep: #d8c69f;
+  --color-newsprint: #efe8d8;
+  --color-ink: #1b1410;
+  --color-ink-soft: #54463a;
+  /* The stamp */
+  --color-rust: #b5482a;
+  --color-rust-deep: #93361b;
+  /* Paint on the boards */
+  --color-cream: #f2e7d0;
+  --color-amber: #e9a877;
 
-  --animate-glow-pulse: glow-pulse 2.4s ease-in-out infinite;
+  --ease-press: cubic-bezier(0.2, 0.9, 0.25, 1);
 }
-
-/* =============================================================================
-   Floating-CTA + fluid-form motion. Sheen sweep, accent glow pulse, drawn
-   checkmark, success rise/pop. All disabled under prefers-reduced-motion via
-   the global reduce block below.
-   ========================================================================== */
-@keyframes sheen {
-  0% { transform: translateX(-120%) skewX(-12deg); }
-  100% { transform: translateX(420%) skewX(-12deg); }
-}
-@keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 10px 30px -10px rgba(181, 72, 42, 0.55); }
-  50% { box-shadow: 0 14px 42px -8px rgba(181, 72, 42, 0.9); }
-}
-@keyframes draw-check {
-  to { stroke-dashoffset: 0; }
-}
-@keyframes rise {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes pop {
-  0% { opacity: 0; transform: scale(0.6); }
-  60% { transform: scale(1.08); }
-  100% { opacity: 1; transform: scale(1); }
-}
-.sheen { position: relative; overflow: hidden; }
-.sheen::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 40%;
-  background: linear-gradient(100deg, transparent, rgba(255,255,255,0.35), transparent);
-  transform: translateX(-150%) skewX(-12deg);
-  pointer-events: none;
-}
-.sheen:hover::after { animation: sheen 0.9s ease; }
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    background: var(--color-board-deep);
   }
   body {
-    background-color: #0d0d18;
-    color: #fff;
+    color: var(--color-cream);
     font-family: var(--font-body);
-    font-size: 19px;
-    font-weight: 500;
-    line-height: 1.5;
-    letter-spacing: 0.01em;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection {
+    background: var(--color-rust);
+    color: var(--color-cream);
   }
 }
 
 @layer components {
-  /* Centered, padded, responsive container (Tailwind v4 doesn't ship the v3
-     centered `container` by default — replicate the original's behavior). */
   .container {
     width: 100%;
     margin-inline: auto;
-    padding-inline: 1rem;
+    padding-inline: 1.25rem;
   }
   @media (min-width: 640px) {
-    .container {
-      max-width: 640px;
-      padding-inline: 1.5rem;
-    }
+    .container { max-width: 640px; padding-inline: 1.5rem; }
   }
   @media (min-width: 768px) {
-    .container {
-      max-width: 768px;
-    }
+    .container { max-width: 768px; }
   }
   @media (min-width: 1024px) {
-    .container {
-      max-width: 1024px;
-      padding-inline: 2rem;
-    }
+    .container { max-width: 1024px; padding-inline: 2rem; }
   }
   @media (min-width: 1280px) {
-    .container {
-      max-width: 1280px;
-    }
-  }
-  @media (min-width: 1536px) {
-    .container {
-      max-width: 1536px;
-    }
+    .container { max-width: 1240px; }
   }
 
-  .section-heading {
-    font-family: var(--font-display);
+  /* ---------------------------------------------------------------- the wall
+     Horizontal barn boards: a seam every 168px, three board tones that repeat
+     every 504px, and stretched noise for grain. It scrolls with the page, so
+     the bills stay nailed where they are. */
+  .wall {
+    background-color: var(--color-board);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='504'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.006 0.55' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.9 -0.28'/%3E%3C/filter%3E%3Crect width='900' height='504' filter='url(%23g)'/%3E%3C/svg%3E"),
+      repeating-linear-gradient(
+        to bottom,
+        rgba(255, 220, 170, 0.05) 0 1px,
+        transparent 1px 164px,
+        rgba(0, 0, 0, 0.62) 164px 167px,
+        rgba(0, 0, 0, 0.2) 167px 168px
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        rgba(120, 78, 44, 0.2) 0 168px,
+        rgba(0, 0, 0, 0.12) 168px 336px,
+        rgba(160, 104, 60, 0.1) 336px 504px
+      );
+    background-size: 900px 504px, auto, auto;
+  }
+
+  /* The header and footer are heavier, darker beams. */
+  .beam {
+    background-color: var(--color-beam);
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='120'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.005 0.7' numOctaves='2' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.6  0 0 0 0 0.4  0 0 0 0 0.25  0 0 0 0.5 -0.2'/%3E%3C/filter%3E%3Crect width='700' height='120' filter='url(%23g)'/%3E%3C/svg%3E");
+    background-size: 700px 120px;
+  }
+
+  /* --------------------------------------------------------------- the bill
+     A sheet of unbleached stock. --tilt sets how crooked it hangs; --i staggers
+     the moment it is slapped onto the wall. */
+  .bill {
+    --tilt: 0deg;
+    --i: 0;
+    position: relative;
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+    background-image:
+      radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(110, 78, 40, 0.22) 100%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.25  0 0 0 0 0.12  0 0 0 0.55 -0.2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23p)'/%3E%3C/svg%3E");
+    background-size: auto, 300px 300px;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.35) inset,
+      0 2px 3px rgba(0, 0, 0, 0.45),
+      0 22px 34px -16px rgba(0, 0, 0, 0.75);
+    rotate: var(--tilt);
+    transform-origin: 50% 0;
+    transition:
+      rotate 0.35s var(--ease-press),
+      translate 0.35s var(--ease-press),
+      box-shadow 0.35s var(--ease-press);
+  }
+  .bill--deep { background-color: var(--color-paper-deep); }
+  .bill--news { background-color: var(--color-newsprint); }
+
+  /* Nails. Two at the top corners by default; one in the middle for a bill
+     that can sway. */
+  .bill::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: 9px;
+    left: 11px;
+    right: 11px;
+    height: 11px;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 5.5px 5.5px, #14100d 0 2.4px, #8d857b 2.6px 3.6px, rgba(0, 0, 0, 0.35) 3.8px 5px, transparent 5.4px) left top / 11px 11px no-repeat,
+      radial-gradient(circle at 5.5px 5.5px, #14100d 0 2.4px, #8d857b 2.6px 3.6px, rgba(0, 0, 0, 0.35) 3.8px 5px, transparent 5.4px) right top / 11px 11px no-repeat;
+  }
+  .bill--one::before {
+    background:
+      radial-gradient(circle at 5.5px 5.5px, #14100d 0 2.4px, #8d857b 2.6px 3.6px, rgba(0, 0, 0, 0.35) 3.8px 5px, transparent 5.4px) center top / 11px 11px no-repeat;
+  }
+  .bill--bare::before { content: none; }
+
+  /* A printed double rule inside the sheet. */
+  .bill--ruled::after {
+    content: "";
+    position: absolute;
+    inset: 22px 14px 14px;
+    border: 4px double rgba(27, 20, 16, 0.78);
+    pointer-events: none;
+  }
+
+  /* Slapped onto the wall: lands slightly big and crooked, then settles. */
+  .bill--pending { opacity: 0; }
+  .bill--posted {
+    animation: slap 0.55s var(--ease-press) calc(var(--i) * 70ms) both;
+  }
+  /* A bill on one nail keeps moving a little, as if the door just opened. */
+  .bill--one.bill--posted {
+    animation:
+      slap 0.55s var(--ease-press) calc(var(--i) * 70ms) both,
+      sway 9s ease-in-out calc(0.7s + var(--i) * 0.9s) infinite;
+  }
+  /* A bill you can act on straightens and lifts off the boards. */
+  a.bill:hover,
+  a.bill:focus-visible,
+  button.bill:hover,
+  .bill--lift:hover {
+    animation: none;
+    rotate: 0deg;
+    translate: 0 -5px;
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.35) inset,
+      0 3px 4px rgba(0, 0, 0, 0.4),
+      0 34px 40px -18px rgba(0, 0, 0, 0.8);
+  }
+
+  /* ------------------------------------------------------------------- type */
+  .label {
+    font-family: var(--font-label);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #fff;
-    text-align: center;
-    margin-bottom: 2rem;
-    font-size: 2.5rem;
-    font-weight: 700;
+    letter-spacing: 0.1em;
+    font-size: 1.15rem;
     line-height: 1.1;
   }
-  @media (min-width: 768px) {
-    .section-heading {
-      font-size: 3.5rem;
-    }
+  .gothic {
+    font-family: var(--font-label);
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: 0.005em;
   }
+  .slab {
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -0.012em;
+    line-height: 0.98;
+  }
+  .wanted {
+    font-family: var(--font-wanted);
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: 0.01em;
+  }
+  /* Whitewash lettering painted straight onto the boards. */
+  .painted {
+    color: var(--color-cream);
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55), 0 0 18px rgba(0, 0, 0, 0.35);
+  }
+  /* A printer's rule with a diamond, between lines of a bill. */
+  .rule {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: currentColor;
+  }
+  .rule::before,
+  .rule::after {
+    content: "";
+    flex: 1;
+    height: 0;
+    border-top: 3px double currentColor;
+    opacity: 0.8;
+  }
+
+  /* ---------------------------------------------------------------- buttons
+     Wood-block buttons. Hover inks them from the bottom up and presses them
+     into the sheet; active bottoms out. */
+  .btn {
+    --btn-bg: var(--color-ink);
+    --btn-fg: var(--color-paper);
+    --btn-flood: var(--color-rust);
+    --btn-flood-fg: var(--color-cream);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-height: 48px;
+    padding: 0.55rem 1.5rem 0.45rem;
+    font-family: var(--font-label);
+    font-size: 1.45rem;
+    line-height: 1;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--btn-fg);
+    border: 2px solid var(--btn-bg);
+    background:
+      linear-gradient(var(--btn-flood), var(--btn-flood)) bottom / 100% 0% no-repeat,
+      var(--btn-bg);
+    box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.4);
+    cursor: pointer;
+    transition:
+      background-size 0.28s var(--ease-press),
+      color 0.2s,
+      border-color 0.28s,
+      translate 0.16s var(--ease-press),
+      box-shadow 0.16s var(--ease-press);
+  }
+  .btn:hover,
+  .btn:focus-visible {
+    background-size: 100% 100%, auto;
+    color: var(--btn-flood-fg);
+    border-color: var(--btn-flood);
+    translate: 2px 2px;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
+  }
+  .btn:active {
+    translate: 4px 4px;
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0.4);
+  }
+  .play:hover .btn,
+  .play:focus-visible .btn {
+    background-size: 100% 100%, auto;
+    color: var(--btn-flood-fg);
+    border-color: var(--btn-flood);
+    translate: 2px 2px;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.4);
+  }
+  .btn[disabled] { opacity: 0.6; cursor: not-allowed; }
+  .btn--rust {
+    --btn-bg: var(--color-rust);
+    --btn-fg: #fff;
+    --btn-flood: var(--color-ink);
+    --btn-flood-fg: var(--color-paper);
+  }
+  /* For use straight on the boards. */
+  .btn--paint {
+    --btn-bg: var(--color-cream);
+    --btn-fg: var(--color-ink);
+    --btn-flood: var(--color-rust);
+    --btn-flood-fg: #fff;
+  }
+  .btn--outline {
+    --btn-fg: var(--color-cream);
+    --btn-flood: var(--color-cream);
+    --btn-flood-fg: var(--color-ink);
+    border-color: var(--color-cream);
+    background:
+      linear-gradient(var(--btn-flood), var(--btn-flood)) bottom / 100% 0% no-repeat,
+      rgba(0, 0, 0, 0.25);
+  }
+  .btn--outline:hover,
+  .btn--outline:focus-visible { border-color: var(--color-cream); }
+  /* An unprinted block on paper: outline only until pressed. */
+  .btn--blank {
+    --btn-fg: var(--color-ink);
+    background:
+      linear-gradient(var(--btn-flood), var(--btn-flood)) bottom / 100% 0% no-repeat,
+      var(--color-newsprint);
+  }
+  /* Admission tickets (Music page) and pinned snapshots (Gallery). */
+  .ticket { transition: translate 0.2s var(--ease-press), box-shadow 0.2s var(--ease-press); }
+  .ticket:hover,
+  .ticket:focus-visible { translate: 6px 0; }
+  .ticket .ticket-arrow { transition: translate 0.25s var(--ease-press); }
+  .ticket:hover .ticket-arrow,
+  .ticket:focus-visible .ticket-arrow { translate: 6px 0; }
+  .snapshot { animation: sway 11s ease-in-out infinite; }
+  .snapshot:nth-child(3n) { animation-delay: -4s; }
+  .snapshot:nth-child(3n + 1) { animation-delay: -7.5s; }
+  .disc {
+    background:
+      conic-gradient(from 20deg, rgba(255, 255, 255, 0.13), transparent 11%, transparent 47%, rgba(255, 255, 255, 0.1) 52%, transparent 63%),
+      radial-gradient(circle, #b5482a 0 15%, #150e09 15.5% 17%, #0c0907 17.5%);
+    animation: spin 9s linear infinite;
+  }
+  .btn--sm { min-height: 40px; font-size: 1.2rem; padding: 0.4rem 1rem 0.3rem; }
+
+  /* Text links: an underline that is already there and thickens like wet ink. */
+  .ink-link {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-thickness 0.2s, color 0.2s;
+  }
+  .ink-link:hover,
+  .ink-link:focus-visible { text-decoration-thickness: 4px; }
+
+  /* A "go on" link: label type, with an arrow that is pressed forward. */
+  .go {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    font-family: var(--font-label);
+    font-size: 1.5rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    background: linear-gradient(currentColor, currentColor) left 86% / 100% 2px no-repeat;
+    transition: background-size 0.3s var(--ease-press);
+  }
+  .go svg { transition: translate 0.3s var(--ease-press); }
+  .go:hover,
+  .go:focus-visible { background-size: 100% 7px; }
+  .go:hover svg,
+  .go:focus-visible svg { translate: 6px 0; }
+
+  /* ------------------------------------------------------------------ stamp
+     Rubber-stamped in rust, a little worn. */
+  .stamp {
+    display: inline-block;
+    padding: 0.2rem 0.7rem 0.05rem;
+    font-family: var(--font-label);
+    font-size: 1.6rem;
+    line-height: 1.1;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-rust-deep);
+    border: 3px solid currentColor;
+    border-radius: 3px;
+    rotate: -9deg;
+    opacity: 0.92;
+    background: rgba(147, 54, 27, 0.07);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.5 1.72'/%3E%3C/filter%3E%3Crect width='160' height='80' filter='url(%23w)'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Cfilter id='w' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.45' numOctaves='2' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.5 1.72'/%3E%3C/filter%3E%3Crect width='160' height='80' filter='url(%23w)'/%3E%3C/svg%3E");
+  }
+  .stamp--posted { animation: stamp 0.4s var(--ease-press) calc(0.35s + var(--i, 0) * 70ms) both; }
+
+  /* Photographs printed on the sheet: a hairline frame, slightly warm. */
+  .plate {
+    display: block;
+    width: 100%;
+    border: 2px solid var(--color-ink);
+    filter: sepia(0.18) contrast(1.04);
+    background: var(--color-ink);
+  }
+
+  /* Nav links on the beam: a dab of rust paint draws in underneath. */
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-family: var(--font-label);
+    font-size: 1.55rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--color-cream);
+    transition: translate 0.2s var(--ease-press), color 0.2s;
+  }
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 5px;
+    height: 4px;
+    background: var(--color-rust);
+    scale: 0 1;
+    transform-origin: left;
+    transition: scale 0.3s var(--ease-press);
+  }
+  .nav-link:hover,
+  .nav-link:focus-visible { translate: 0 -2px; }
+  .nav-link:hover::after,
+  .nav-link:focus-visible::after,
+  .nav-link[aria-current="page"]::after { scale: 1 1; }
+  .nav-link[aria-current="page"] { color: var(--color-amber); }
+
+  /* Round icon links (socials): the icon is pressed in and inked. */
+  .icon-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    color: var(--color-cream);
+    transition: background-color 0.2s, color 0.2s, scale 0.16s var(--ease-press);
+  }
+  .icon-link:hover,
+  .icon-link:focus-visible { background: var(--color-cream); color: var(--color-ink); }
+  .icon-link:active { scale: 0.9; }
 }
 
-/* WCAG 2.4.7 keyboard focus */
+@keyframes slap {
+  from { opacity: 0; scale: 1.09; rotate: calc(var(--tilt) + 3.5deg); }
+  55% { opacity: 1; }
+  to { opacity: 1; scale: 1; rotate: var(--tilt); }
+}
+@keyframes sway {
+  0%, 100% { rotate: var(--tilt); }
+  25% { rotate: calc(var(--tilt) + 0.55deg); }
+  75% { rotate: calc(var(--tilt) - 0.55deg); }
+}
+@keyframes stamp {
+  from { opacity: 0; scale: 1.9; }
+  to { opacity: 0.92; scale: 1; }
+}
+@keyframes draw-check {
+  to { stroke-dashoffset: 0; }
+}
+/* The record easing out of its sleeve. */
+@keyframes spin {
+  to { rotate: 360deg; }
+}
+
+/* WCAG 2.4.7 keyboard focus: amber on the boards, ink on paper. */
 *:focus-visible {
-  outline: 2px solid var(--color-accent, #b5482a);
+  outline: 3px solid var(--color-amber);
   outline-offset: 3px;
 }
+.bill *:focus-visible,
+.bill:focus-visible {
+  outline-color: var(--color-rust-deep);
+}
 
-/* WCAG 2.3.3 reduced motion */
+/* WCAG 2.3.3 reduced motion: everything is simply there, and still. */
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    animation: none !important;
     transition-duration: 0.01ms !important;
   }
+  .bill--pending { opacity: 1; }
 }

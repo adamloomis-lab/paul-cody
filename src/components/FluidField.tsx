@@ -23,13 +23,13 @@ export function FloatField({
 }: FloatFieldProps) {
   const id = `${idPrefix}-${name}`;
   const input =
-    "peer w-full bg-transparent px-4 pt-6 pb-2 font-[family-name:var(--font-body)] text-white text-lg placeholder-transparent outline-none";
+    "peer w-full bg-transparent px-4 pt-6 pb-2 font-[family-name:var(--font-body)] text-[var(--color-ink)] text-lg placeholder-transparent outline-none";
   const labelCls =
-    "pointer-events-none absolute left-4 top-4 origin-left font-[family-name:var(--font-body)] text-lg text-white/55 transition-all duration-200 " +
-    "peer-focus:top-1.5 peer-focus:text-[11px] peer-focus:font-semibold peer-focus:uppercase peer-focus:tracking-[0.16em] peer-focus:text-[#d4774f] " +
-    "peer-[:not(:placeholder-shown)]:top-1.5 peer-[:not(:placeholder-shown)]:text-[11px] peer-[:not(:placeholder-shown)]:uppercase peer-[:not(:placeholder-shown)]:tracking-[0.16em] peer-[:not(:placeholder-shown)]:text-white/60";
+    "pointer-events-none absolute left-4 top-4 origin-left font-[family-name:var(--font-body)] text-lg text-[var(--color-ink-soft)] transition-all duration-200 " +
+    "peer-focus:top-1.5 peer-focus:text-xs peer-focus:font-bold peer-focus:uppercase peer-focus:tracking-[0.12em] peer-focus:text-[var(--color-rust-deep)] " +
+    "peer-[:not(:placeholder-shown)]:top-1.5 peer-[:not(:placeholder-shown)]:text-xs peer-[:not(:placeholder-shown)]:font-bold peer-[:not(:placeholder-shown)]:uppercase peer-[:not(:placeholder-shown)]:tracking-[0.12em] peer-[:not(:placeholder-shown)]:text-[var(--color-ink-soft)]";
   return (
-    <div className="group relative rounded-lg border border-white/15 bg-[#100d0a] transition-all duration-300 focus-within:border-[#b5482a]/70 focus-within:shadow-[0_10px_30px_-14px_rgba(181,72,42,0.7)]">
+    <div className="group relative border-2 border-[var(--color-ink)]/70 bg-[var(--color-newsprint)]/60 transition-colors duration-200 focus-within:border-[var(--color-rust-deep)] focus-within:bg-[var(--color-newsprint)]">
       {textarea ? (
         <textarea
           id={id}
@@ -55,11 +55,11 @@ export function FloatField({
       )}
       <label htmlFor={id} className={labelCls}>
         {label}
-        {required && <span className="ml-1 text-[#d4774f]">*</span>}
+        {required && <span className="ml-1 text-[var(--color-rust-deep)]">*</span>}
       </label>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-1/2 h-0.5 w-[calc(100%-2rem)] -translate-x-1/2 scale-x-0 bg-[#b5482a] transition-transform duration-300 peer-focus:scale-x-100"
+        className="pointer-events-none absolute bottom-0 left-1/2 h-1 w-full -translate-x-1/2 scale-x-0 bg-[var(--color-rust-deep)] transition-transform duration-300 peer-focus:scale-x-100"
       />
     </div>
   );
@@ -84,7 +84,7 @@ interface IconCardSelectProps {
 export function IconCardSelect({ legend, options, value, onChange }: IconCardSelectProps) {
   return (
     <fieldset>
-      <legend className="block text-white/80 text-sm font-semibold mb-2 font-[family-name:var(--font-body)] uppercase tracking-wider">
+      <legend className="label block mb-2">
         {legend}
       </legend>
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
@@ -96,20 +96,10 @@ export function IconCardSelect({ legend, options, value, onChange }: IconCardSel
               type="button"
               aria-pressed={active}
               onClick={() => onChange(v)}
-              className={`group flex flex-col items-center justify-center gap-2 rounded-lg border px-3 py-4 text-center transition-all duration-200 active:scale-95 ${
-                active
-                  ? "border-[#b5482a] bg-[#b5482a] text-white shadow-[0_10px_26px_-12px_rgba(181,72,42,0.85)]"
-                  : "border-white/15 bg-[#100d0a] text-white/75 hover:border-[#b5482a]/60 hover:text-white"
-              }`}
+              className={`btn btn--sm !flex-col !gap-1.5 !py-3 !min-h-[76px] ${active ? "btn--rust" : "btn--blank"}`}
             >
-              <Icon
-                size={22}
-                strokeWidth={1.8}
-                className={active ? "text-white" : "text-[#d4774f]"}
-              />
-              <span className="font-[family-name:var(--font-display)] text-sm uppercase tracking-wide font-semibold leading-tight">
-                {label}
-              </span>
+              <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
+              <span className="leading-tight">{label}</span>
             </button>
           );
         })}
@@ -123,12 +113,12 @@ export function SuccessCheck() {
   return (
     <svg viewBox="0 0 52 52" className="h-16 w-16" aria-hidden="true">
       <circle
-        cx="26" cy="26" r="24" fill="none" stroke="#b5482a" strokeWidth="3"
+        cx="26" cy="26" r="24" fill="none" stroke="#93361b" strokeWidth="3"
         strokeDasharray="151" strokeDashoffset="151"
         style={{ animation: "draw-check 0.6s ease forwards" }}
       />
       <path
-        d="M15 27 l7 7 l15 -16" fill="none" stroke="#b5482a" strokeWidth="4"
+        d="M15 27 l7 7 l15 -16" fill="none" stroke="#93361b" strokeWidth="4"
         strokeLinecap="round" strokeLinejoin="round"
         strokeDasharray="40" strokeDashoffset="40"
         style={{ animation: "draw-check 0.4s 0.5s ease forwards" }}

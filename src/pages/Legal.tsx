@@ -9,12 +9,10 @@ function LegalShell({ title, path, description, children }: { title: string; pat
     <Layout>
       <Seo title={`${title} | ${site.fullName}`} description={description} path={path} />
       <PageHeader title={title} />
-      <section className="pb-20 md:pb-28">
-        <div className="container max-w-3xl">
-          <div className="prose-invert space-y-5 text-white/80 leading-relaxed [&_h2]:text-white [&_h2]:font-[family-name:var(--font-display)] [&_h2]:uppercase [&_h2]:tracking-wide [&_h2]:text-xl [&_h2]:font-bold [&_h2]:mt-8 [&_a]:text-[#d9653f] [&_a]:underline">
-            {children}
-            <p className="text-white/55 text-sm pt-6">Last updated: June 2026.</p>
-          </div>
+      <section className="container pb-20 md:pb-28">
+        <div className="bill bill--ruled max-w-3xl px-7 pt-12 pb-10 sm:px-12 space-y-4 [&_h2]:font-[family-name:var(--font-display)] [&_h2]:font-extrabold [&_h2]:text-xl [&_h2]:mt-8 [&_a]:underline [&_a]:decoration-[1.5px] [&_a]:underline-offset-4 [&_a]:font-semibold hover:[&_a]:decoration-4">
+          {children}
+          <p className="text-sm pt-6 text-[var(--color-ink-soft)]">Last updated: June 2026.</p>
         </div>
       </section>
     </Layout>

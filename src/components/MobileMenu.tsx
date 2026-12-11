@@ -65,14 +65,10 @@ export default function MobileMenu({ open, onClose, location }: MobileMenuProps)
         role="dialog"
         aria-modal="true"
         aria-label="Site menu"
-        className={`relative ml-auto h-full w-full max-w-sm overflow-y-auto bg-[#100d0a] text-white shadow-[0_0_60px_-10px_rgba(181,72,42,0.6)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+        className={`relative ml-auto h-full w-full max-w-sm overflow-y-auto wall text-white shadow-[0_0_60px_rgba(0,0,0,0.8)] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
           shown ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        <div
-          className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-[#b5482a]/20 blur-3xl"
-          aria-hidden="true"
-        />
         <div className="relative flex min-h-full flex-col px-7 pb-10 pt-6">
           {/* Header */}
           <div className="flex items-center justify-between">
@@ -90,7 +86,7 @@ export default function MobileMenu({ open, onClose, location }: MobileMenuProps)
           </div>
 
           {/* Trust badge */}
-          <span className="mt-7 inline-flex w-fit items-center gap-2 rounded-full bg-[#b5482a] px-3 py-1.5 font-[family-name:var(--font-display)] text-xs font-bold uppercase tracking-[0.16em] text-white">
+          <span className="mt-7 inline-flex w-fit items-center gap-2 bg-[#b5482a] px-3 py-1.5 font-[family-name:var(--font-label)] text-lg uppercase tracking-[0.12em] text-white">
             <span className="h-1.5 w-1.5 rounded-full bg-white motion-safe:animate-pulse" />
             {site.tagline}
           </span>
@@ -104,15 +100,15 @@ export default function MobileMenu({ open, onClose, location }: MobileMenuProps)
                   key={link.href}
                   href={link.href}
                   onClick={onClose}
-                  className={`group flex items-center justify-between border-b border-white/10 py-4 font-[family-name:var(--font-display)] text-3xl font-semibold uppercase tracking-wide transition-all duration-500 hover:text-[#d9653f] ${
-                    active ? "text-[#d9653f]" : "text-white/90"
+                  className={`group flex items-center justify-between border-b border-white/10 py-4 font-[family-name:var(--font-label)] text-5xl uppercase tracking-wide transition-all duration-500 hover:text-[#e9a877] ${
+                    active ? "text-[#e9a877]" : "text-white/90"
                   } ${shown ? "translate-x-0 opacity-100" : "translate-x-6 opacity-0"}`}
                   style={{ transitionDelay: `${120 + i * 60}ms` }}
                 >
                   {link.label}
                   <ArrowRight
                     size={20}
-                    className="text-white/30 transition-all group-hover:translate-x-1 group-hover:text-[#d9653f]"
+                    className="text-white/30 transition-all group-hover:translate-x-1 group-hover:text-[#e9a877]"
                   />
                 </Link>
               );
@@ -129,14 +125,14 @@ export default function MobileMenu({ open, onClose, location }: MobileMenuProps)
             <Link
               href="/contact"
               onClick={onClose}
-              className="flex items-center justify-center gap-2 rounded-lg bg-[#b5482a] px-6 py-4 font-[family-name:var(--font-display)] text-base font-bold uppercase tracking-widest text-white shadow-[0_10px_30px_-10px_rgba(181,72,42,0.7)] transition-colors hover:bg-[#8f3620]"
+              className="flex items-center justify-center gap-2 rounded-none bg-[#b5482a] px-6 py-4 font-[family-name:var(--font-label)] text-2xl uppercase tracking-wider text-white shadow-[0_10px_30px_-10px_rgba(181,72,42,0.7)] transition-colors hover:bg-[#8f3620]"
             >
               <CalendarCheck size={18} /> Book the Band
             </Link>
             <Link
               href="/music"
               onClick={onClose}
-              className="flex items-center justify-center gap-2 rounded-lg border-2 border-white/60 px-6 py-4 font-[family-name:var(--font-display)] text-base font-semibold uppercase tracking-widest text-white transition-colors hover:border-white hover:bg-white hover:text-[#100d0a]"
+              className="flex items-center justify-center gap-2 rounded-none border-2 border-white/60 px-6 py-4 font-[family-name:var(--font-label)] text-2xl uppercase tracking-wider text-white transition-colors hover:border-white hover:bg-white hover:text-[#100d0a]"
             >
               Listen &amp; Watch
             </Link>
@@ -145,7 +141,7 @@ export default function MobileMenu({ open, onClose, location }: MobileMenuProps)
           {/* Footer */}
           <div className="mt-auto space-y-3 pt-10 font-[family-name:var(--font-body)] text-lg text-white/70">
             <a href={`mailto:${site.email}`} className="flex items-center gap-3 hover:text-white">
-              <Mail size={18} className="shrink-0 text-[#d9653f]" /> Email the band
+              <Mail size={18} className="shrink-0 text-[#e9a877]" /> Email the band
             </a>
             <div className="flex items-center gap-5 pt-1">
               {socials.map(({ url, label, Icon }) => (
@@ -155,7 +151,7 @@ export default function MobileMenu({ open, onClose, location }: MobileMenuProps)
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  className="text-white/70 transition-colors hover:text-[#d9653f]"
+                  className="text-white/70 transition-colors hover:text-[#e9a877]"
                 >
                   <Icon className="h-6 w-6" />
                 </a>
